@@ -1,58 +1,51 @@
-## Projetos
+# Arduino com JavaScript
 
-* [Projeto 1: Acender e desligar um led](https://github.com/diasjoaovitor/arduino/tree/main/ex01-led) 
-* [Projeto 2: Potenciômetro](https://github.com/diasjoaovitor/arduino/tree/main/ex02-potenciometro) 
-* [Projeto 3: Display LCD](https://github.com/diasjoaovitor/arduino/tree/main/ex03-display) 
+Três projetos que controlam um Arduino Uno com Node.js e a biblioteca [Johnny-Five](https://johnny-five.io/).
 
-## Ferramentas
+| Projeto                             | O que faz                                      | Comando                 |
+| ----------------------------------- | ---------------------------------------------- | ----------------------- |
+| [LED](ex01-led)                     | Acende e apaga um LED por uma página web       | `npm run led`           |
+| [Potenciômetro](ex02-potenciometro) | Mostra no terminal a posição, de 0 a 100       | `npm run potenciometro` |
+| [Display LCD](ex03-display)         | Mostra no display as mensagens enviadas na web | `npm run display`       |
 
-Além de possuir uma placa [Arduino](https://www.arduino.cc/en/Main/Software_) e alguns componentes eletrônicos, é necessário instalar as seguintes ferramentas:
+<p align="center">
+  <img src=".github/ex03-display.png" alt="Circuito do display LCD ligado ao Arduino Uno" width="500">
+</p>
 
-* [Git](https://git-scm.com/)
+## Tecnologias
 
-* [Node.js](https://nodejs.org/en/)
+- Node.js
+- Johnny-Five e Firmata
+- Express e Nunjucks
+- Socket.IO
 
-* [Arduino IDE](https://www.arduino.cc/en/Main/Software_)
+## Como rodar o projeto
 
-Geralmente ao instalar o Node, o npm também é instalado. Você pode conferir com o seguinte comando:
+É preciso ter o [Node.js](https://nodejs.org/) 22 ou mais recente, a [Arduino IDE](https://www.arduino.cc/en/software), uma placa Arduino Uno e os componentes listados na página de cada projeto.
 
-```bash
-  $ npm --version
-```
+1. Conecte o Arduino ao computador e abra a Arduino IDE.
+2. Em **Arquivo > Exemplos > Firmata**, abra o **StandardFirmata**, carregue-o na placa e feche a IDE.
+3. Monte o circuito do projeto escolhido.
+4. Clone o repositório e instale as dependências:
 
-Caso não esteja instalado, você deve fazer o [download](https://www.npmjs.com/) do mesmo, ou se preferir usar outro gerenciador de pacotes, você pode baixar o [yarn](https://yarnpkg.com/).
+   ```bash
+   git clone https://github.com/diasjoaovitor/arduino.git
+   cd arduino
+   npm install
+   ```
 
-## Passo a Passo
+5. Execute o comando do projeto, conforme a tabela acima. O LED e o display abrem em [http://localhost:3001](http://localhost:3001).
 
-* Conecte o Arduino no seu computador
-
-* Abra a IDE do Arduino e confira se seu modelo foi reconhecido corretamente. Leia a [documentação](https://www.arduino.cc/en/Guide) para mais detalhes.
-
-* Dentro da IDE, vá em _Aquivo_ > _Exemplos_ > _Firmata_ > StandartFirmata, carregue o programa para a placa e então já pode fechar a IDE.
-
-Os projetos desse repositório, utlizam a biblioteca [Johnny Five](http://johnny-five.io/), que possue dependências próprias. Você pode conferir os requisitos nesta [wiki](https://github.com/rwaldron/johnny-five/wiki/Getting-Started).
-
-* Faça o clone do repositório
-
-```bash
-  $ git clone https://github.com/diasjoaovitor/arduino.git
-```
-
- O circuito está especificado no _Readme_ presente em cada pasta de um projeto. Após fazer a montagem do circuito, basta seguir o seguintes passos:
- 
-* Entre na pasta do projeto escolhido:
+A porta do Arduino é detectada automaticamente. Para escolher outra, use a variável `ARDUINO_PORT`:
 
 ```bash
-  $ cd arduino
-  $ cd nome-projeto 
+ARDUINO_PORT=/dev/ttyACM0 npm run led
 ```
-  
-* Digite os seguintes comandos:
-  
+
+## Testes
+
+Os testes usam uma placa simulada, sem precisar do Arduino:
+
 ```bash
-  $ yarn ou npm i
-  $ yarn start ou npm start
+npm test
 ```
-  
-Acesse [http://localhost:3001](http://localhost:3001) no seu navegador e confira o resultado.
-   
