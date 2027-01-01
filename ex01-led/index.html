@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de um LED</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        border: none;
+        font-family: monospace;
+      }
+
+      body {
+        background-color: cornflowerblue;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+
+      main {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        width: 320px;
+        text-align: center;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      button {
+        width: 150px;
+        height: 150px;
+        margin-top: 10px;
+        border-radius: 50%;
+        font-weight: bold;
+        color: #fff;
+        font-size: 1.8em;
+        cursor: pointer;
+      }
+
+      .acender {
+        background-color: darkblue;
+      }
+
+      .apagar {
+        background-color: darkred;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Controle de um LED</h1>
+      <section>
+        {% if aceso %}
+        <form action="/apagar" method="POST">
+          <button class="apagar">Apagar</button>
+        </form>
+        {% else %}
+        <form action="/acender" method="POST">
+          <button class="acender">Acender</button>
+        </form>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
